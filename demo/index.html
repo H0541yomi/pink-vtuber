@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pink VTuber test bench</title>
+  <style>
+    :root { font: 13px/1.4 system-ui, sans-serif; color: #222; }
+    body { margin: 0; height: 100vh; display: grid; grid-template-columns: 1fr 330px; overflow: hidden; }
+    #viewport { min-width: 0; min-height: 0; }
+    #viewport canvas { display: block; }
+    #panel { overflow-y: auto; padding: 16px; border-left: 1px solid #ddd; background: #fafafa;
+             display: flex; flex-direction: column; gap: 16px; }
+    h1 { font-size: 16px; margin: 0; }
+    h2 { font-size: 13px; margin: 0; }
+    h3 { font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: #777; margin: 14px 0 4px; }
+    section { display: flex; flex-direction: column; gap: 8px; }
+    .row { display: flex; gap: 8px; align-items: center; }
+    .row.spread { justify-content: space-between; }
+    button, select, input[type=search] { font: inherit; padding: 6px 10px; border-radius: 6px; border: 1px solid #ccc;
+                                         background: white; }
+    button { cursor: pointer; transition: transform 100ms ease-out; }
+    button:active { transform: scale(0.97); }
+    button:disabled { opacity: .5; cursor: default; }
+    #webcam { background: #e8508a; border-color: #e8508a; color: white; font-weight: 600; }
+    .expression { display: grid; grid-template-columns: 1fr 110px 34px; align-items: center; gap: 6px; }
+    .expression span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .expression output { font-variant-numeric: tabular-nums; text-align: right; color: #777; }
+    #status { color: #555; margin: 0; min-height: 2.8em; }
+    /* The webcam feed only feeds the tracker. It stays rendered (1 px, transparent) rather than display: none,
+       because some browsers stop decoding frames of a hidden video. */
+    #camera { position: fixed; left: 0; bottom: 0; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+    [hidden] { display: none !important; }
+    body.clean { grid-template-columns: 1fr; }
+    body.clean #panel { display: none; }
+    .hint { color: #777; margin: 0; }
+  </style>
+</head>
+<body>
+  <main id="viewport"></main>
+  <aside id="panel">
+    <section>
+      <h1>Pink VTuber test bench</h1>
+      <p id="status"></p>
+      <label class="row">Model <select id="model"></select></label>
+      <div class="row">
+        <button data-view="face">Face</button>
+        <button data-view="body">Full body</button>
+      </div>
+    </section>
+    <section>
+      <button id="webcam">Start webcam tracking</button>
+      <label><input type="checkbox" id="mirror" checked> Mirror (avatar copies you like a mirror)</label>
+      <label><input type="checkbox" id="flip-sides"> Flip face sides (if winks land on the wrong eye)</label>
+      <label><input type="checkbox" id="follow" checked> Eyes follow the camera (when not tracking)</label>
+      <label>Turn body (drag fast to swing the hair) <input type="range" id="turn" min="-60" max="60" value="0"></label>
+      <button id="hide-controls">Hide controls (H)</button>
+      <p class="hint">For OBS capture. H or Esc brings the controls back. Your webcam feed is never shown.</p>
+    </section>
+    <section>
+      <div class="row spread"><h2>Expressions</h2><button id="clear">Clear</button></div>
+      <input type="search" id="filter" placeholder="Filter, e.g. mouth, blink, jaw">
+      <div id="expressions"></div>
+    </section>
+  </aside>
+  <video id="camera" playsinline muted></video>
+  <script type="module" src="/main.js"></script>
+</body>
+</html>
