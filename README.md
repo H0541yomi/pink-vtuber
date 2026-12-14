@@ -1,5 +1,9 @@
 # Pink Claw-Clip Girl: free VTuber avatar
 
+idk man all the stuff below is AI generated slop, just look at the video and ask your model to set it up if you want
+
+I also posted this for anyone who wants to copy my workflow
+
 Full-body anime VTuber model: sakura-pink half-up hair in a claw clip, aqua eyes, white puffer jacket, cream cardigan, black mini skirt. Built in VRoid Studio, finished in Blender with Python scripts. 1.58 m, 63k triangles, hair + skirt physics, 52 ARKit blendshapes, 29 hand gestures.
 
 **License: CC0.** Free for everyone. Use, edit, stream, sell, redistribute. No credit needed.
