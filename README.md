@@ -6,7 +6,9 @@ Full-body anime VTuber model: sakura-pink half-up hair in a claw clip, aqua eyes
 
 ![hero](out/renders/hero.png)
 
-**[Watch the 24 s showcase video](out/showcase.mp4)**: wave, giggle, wink, spin with hair physics, hand heart, cat paws.
+![showcase](out/showcase.gif)
+
+24 s showcase: wave, giggle, wink, spin with hair physics, hand heart, cat paws. [Full quality mp4](out/showcase.mp4).
 
 ## Use the model
 
